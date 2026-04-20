@@ -3,257 +3,266 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TuPlataforma - Contenido Premium Subtitulado</title>
-    <meta name="description" content="La mejor selección de videos con estadísticas reales de nuestra comunidad.">
+    <title>TuPlataforma - El mejor contenido Subtitulado</title>
+    <meta name="description" content="Disfruta de los mejores videos agregados con estadísticas reales de la comunidad.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     
     <style>
         :root {
-            --bg-dark: #090909;
-            --bg-card: #161616;
-            --text-main: #ffffff;
-            --text-muted: #888888;
-            --accent: #ff9000; /* Naranja estilo premium */
-            --accent-hover: #ffad33;
+            --bg-dark: #0a0a0a;
+            --bg-card: #1a1a1a;
+            --bg-sidebar: #121212;
+            --text-main: #eeeeee;
+            --text-muted: #999999;
+            --accent: #ff9000; /* Naranja estilo Hub */
+            --accent-hover: #ffa526;
             --like-red: #ff4757;
+            --ad-bg: #151515;
         }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', -apple-system, sans-serif; }
 
-        body { background-color: var(--bg-dark); color: var(--text-main); line-height: 1.6; }
+        body { background-color: var(--bg-dark); color: var(--text-main); overflow-x: hidden; }
 
         /* HEADER */
         header {
             background: #000;
-            padding: 1rem 5%;
+            padding: 0.8rem 4%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             position: sticky;
             top: 0;
             z-index: 1000;
-            border-bottom: 1px solid #222;
+            border-bottom: 2px solid var(--accent);
         }
 
-        .logo { font-size: 1.5rem; font-weight: bold; color: var(--text-main); text-decoration: none; }
-        .logo span { background: var(--accent); color: #000; padding: 2px 6px; border-radius: 4px; margin-left: 4px; }
+        .logo { font-size: 1.8rem; font-weight: 800; color: #fff; text-decoration: none; letter-spacing: -1px; }
+        .logo span { background: var(--accent); color: #000; padding: 2px 8px; border-radius: 4px; margin-left: 2px; }
 
-        .search-bar { flex-grow: 0.5; display: flex; }
+        .search-bar { flex-grow: 0.4; display: flex; background: #222; border-radius: 20px; overflow: hidden; border: 1px solid #333; }
         .search-bar input {
-            width: 100%; padding: 8px; border: none; border-radius: 4px 0 0 4px;
-            background: #222; color: #fff; outline: none;
+            width: 100%; padding: 10px 15px; border: none; background: transparent; color: #fff; outline: none;
         }
         .search-bar button {
-            padding: 8px 15px; border: none; background: var(--accent);
-            color: #000; font-weight: bold; cursor: pointer; border-radius: 0 4px 4px 0;
+            padding: 10px 20px; border: none; background: #333; color: var(--text-muted); cursor: pointer; transition: 0.3s;
         }
-
-        /* NAVIGATION */
-        nav { background: var(--bg-card); padding: 0.5rem 5%; overflow-x: auto; white-space: nowrap; }
-        nav a { color: var(--text-muted); text-decoration: none; margin-right: 20px; font-size: 0.9rem; font-weight: 500; }
-        nav a:hover { color: var(--accent); }
+        .search-bar button:hover { color: var(--accent); }
 
         /* ADS */
-        .ad-space {
-            max-width: 980px; margin: 20px auto; background: #111;
-            border: 1px dashed #444; height: 90px; display: flex;
-            align-items: center; justify-content: center; color: #444; font-size: 0.8rem;
+        .ad-container {
+            width: 100%; display: flex; justify-content: center; margin: 15px 0; padding: 0 10px;
         }
+        .ad-box {
+            background: var(--ad-bg); border: 1px dashed #444; color: #555;
+            display: flex; align-items: center; justify-content: center;
+            text-align: center; font-size: 0.7rem; font-weight: bold;
+            border-radius: 4px; transition: 0.3s;
+        }
+        .ad-box:hover { border-color: var(--accent); color: var(--accent); }
+        .banner-top { width: 970px; height: 90px; }
+        .banner-sidebar { width: 100%; height: 250px; margin-top: 15px; }
 
-        /* MAIN LAYOUT */
-        .container { display: flex; padding: 20px 5%; gap: 20px; }
+        /* LAYOUT */
+        .main-wrapper { display: flex; max-width: 1600px; margin: 0 auto; padding: 20px; gap: 20px; }
 
-        /* VIDEO GRID */
+        /* SIDEBAR */
+        .sidebar { width: 260px; flex-shrink: 0; }
+        .sidebar-section { background: var(--bg-sidebar); border-radius: 8px; padding: 15px; margin-bottom: 20px; }
+        .sidebar-section h3 { font-size: 0.9rem; color: var(--accent); text-transform: uppercase; margin-bottom: 15px; letter-spacing: 1px; }
+        .sidebar-list { list-style: none; }
+        .sidebar-list li a {
+            display: block; color: var(--text-muted); text-decoration: none; padding: 8px 0;
+            font-size: 0.9rem; border-bottom: 1px solid #1d1d1d; transition: 0.2s;
+        }
+        .sidebar-list li a:hover { color: var(--text-main); padding-left: 5px; }
+
+        /* GRID */
+        .content-area { flex-grow: 1; }
         .video-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
             gap: 20px;
-            width: 100%;
         }
 
         .video-card {
-            background: var(--bg-card);
-            border-radius: 8px;
-            overflow: hidden;
-            transition: transform 0.2s;
-            position: relative;
+            background: var(--bg-card); border-radius: 10px; overflow: hidden;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer;
         }
+        .video-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,0.5); }
 
-        .video-card:hover { transform: translateY(-5px); }
-
-        .thumbnail-container { position: relative; width: 100%; aspect-ratio: 16/9; cursor: pointer; }
-        .thumbnail-container img { width: 100%; height: 100%; object-fit: cover; }
-        
+        .thumb-wrap { position: relative; width: 100%; aspect-ratio: 16/9; }
+        .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; }
         .duration {
-            position: absolute; bottom: 8px; right: 8px;
-            background: rgba(0,0,0,0.8); padding: 2px 5px;
-            font-size: 11px; border-radius: 3px; font-weight: bold;
+            position: absolute; bottom: 8px; right: 8px; background: rgba(0,0,0,0.85);
+            padding: 2px 6px; font-size: 12px; font-weight: bold; border-radius: 4px;
         }
 
         .video-info { padding: 12px; }
         .video-title {
-            font-size: 0.95rem; font-weight: 600; margin-bottom: 8px;
+            font-size: 0.95rem; font-weight: 600; color: #fff; text-decoration: none;
             display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
-            overflow: hidden; text-decoration: none; color: #fff;
+            overflow: hidden; margin-bottom: 10px; line-height: 1.3;
         }
+        .video-title:hover { color: var(--accent); }
 
-        .video-stats {
-            display: flex; justify-content: space-between; align-items: center;
-            font-size: 0.8rem; color: var(--text-muted);
+        .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; color: var(--text-muted); }
+        .btn-action {
+            background: #252525; border: none; color: var(--text-muted);
+            padding: 4px 10px; border-radius: 4px; cursor: pointer; transition: 0.2s;
         }
-
-        .actions { display: flex; gap: 10px; }
-        .btn-like {
-            background: none; border: 1px solid #333; color: var(--text-muted);
-            padding: 2px 8px; border-radius: 4px; cursor: pointer; transition: 0.3s;
-        }
-        .btn-like.active { color: var(--like-red); border-color: var(--like-red); }
+        .btn-action.liked { color: var(--like-red); background: #301515; }
 
         /* FOOTER */
-        footer { padding: 40px 5%; background: #000; border-top: 1px solid #222; text-align: center; margin-top: 40px; }
-        .footer-links { margin-bottom: 20px; }
-        .footer-links a { color: var(--text-muted); margin: 0 10px; text-decoration: none; font-size: 0.8rem; }
+        footer { background: #000; padding: 50px 5%; text-align: center; border-top: 1px solid #111; margin-top: 50px; }
+        .footer-links a { color: var(--text-muted); text-decoration: none; margin: 0 15px; font-size: 0.85rem; }
+        .footer-links a:hover { color: var(--accent); }
 
-        @media (max-width: 768px) {
-            .search-bar { display: none; }
-            .video-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
-        }
+        @media (max-width: 1024px) { .sidebar { display: none; } }
+        @media (max-width: 600px) { .video-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
     </style>
 </head>
 <body>
 
 <header>
-    <a href="#" class="logo">TUBE<span>HUB</span></a>
+    <a href="#" class="logo">TUBE<span>SITE</span></a>
     <div class="search-bar">
-        <input type="text" placeholder="Buscar en 10,000+ videos...">
-        <button>Buscar</button>
+        <input type="text" placeholder="Buscar contenido subtitulado...">
+        <button><i class="fas fa-search"></i></button>
     </div>
-    <div style="font-size: 0.8rem;">Español (ES)</div>
+    <div class="nav-extra"><i class="fas fa-user-circle"></i></div>
 </header>
 
-<nav>
-    <a href="#">INICIO</a>
-    <a href="#">AMATEUR</a>
-    <a href="#">SUBTITULADO</a>
-    <a href="#">PROFESIONAL</a>
-    <a href="#">TENDENCIAS</a>
-    <a href="#">MÁS VISTOS</a>
-</nav>
+<div class="ad-container">
+    <div class="ad-box banner-top">
+        PUBLICIDAD DISPONIBLE
+    </div>
+</div>
 
-<div class="ad-space">ESPACIO DISPONIBLE PARA PUBLICIDAD (BANNER 980x90)</div>
+<div class="main-wrapper">
+    <aside class="sidebar">
+        <div class="sidebar-section">
+            <h3>Categorías</h3>
+            <ul class="sidebar-list">
+                <li><a href="#">Amateur</a></li>
+                <li><a href="#">Subtitulado Español</a></li>
+                <li><a href="#">Profesional</a></li>
+                <li><a href="#">Cámaras Ocultas</a></li>
+                <li><a href="#">Nuevos 2026</a></li>
+            </ul>
+        </div>
+        
+        <div class="ad-box banner-sidebar">
+            ANUNCIO LATERAL
+        </div>
 
-<div class="container">
-    <main class="video-grid" id="mainGrid">
-        </main>
+        <div class="sidebar-section" style="margin-top: 20px;">
+            <h3>Etiquetas Populares</h3>
+            <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+                <span style="background: #222; padding: 4px 8px; font-size: 11px; border-radius: 3px; color: #888;">HD</span>
+                <span style="background: #222; padding: 4px 8px; font-size: 11px; border-radius: 3px; color: #888;">LATINO</span>
+                <span style="background: #222; padding: 4px 8px; font-size: 11px; border-radius: 3px; color: #888;">WEB CAM</span>
+            </div>
+        </div>
+    </aside>
+
+    <main class="content-area">
+        <div class="video-grid" id="videoGrid">
+            </div>
+    </main>
 </div>
 
 <footer>
     <div class="footer-links">
         <a href="#">Privacidad</a>
-        <a href="#">Términos</a>
-        <a href="#">DMCA</a>
-        <a href="#">2257</a>
+        <a href="#">Términos de Uso</a>
+        <a href="#">DMCA / 2257</a>
         <a href="#">Contacto</a>
     </div>
-    <p style="color: #444; font-size: 0.7rem;">&copy; 2026 TuSitio. No alojamos contenido en nuestros servidores.</p>
+    <p style="color: #333; font-size: 0.7rem; margin-top: 20px;">
+        Este sitio es un buscador. Todos los videos son propiedad de sus respectivos dueños.
+    </p>
 </footer>
 
 <script>
-    // --- CONFIGURACIÓN DE VIDEOS (TUS 100 SLOTS) ---
-    // id: Único para cada video.
-    // thumb: URL de la imagen del video original.
-    // url: URL del sitio original.
-    const baseVideos = [
+    // --- TUS DATOS DE VIDEOS ---
+    // Aquí puedes personalizar los que quieras. Si no, el script creará 100 slots.
+    const misVideos = [
         { id: 1, titulo: "Padrastro, ¿quieres quitarte el condón? Te dejaré correrte dentro", thumb: "https://pix-cdn77.phncdn.com/c6251/videos/202604/08/44682305/original/019d6d56-a146-7df7-b4b0-c1e110d21c59.png/plain/rs:fit:320:180?hash=qz1QuRtd-kTVN1F8wk7mM8PcknA=&validto=1776738427", url: "https://es.pornhub.com/view_video.php?viewkey=69d657277e1a4", duracion: "23:24" },
-        { id: 2, titulo: "Escena profesional categoría amateur HD", thumb: "https://via.placeholder.com/640x360/111/fb9000?text=Video+2", url: "https://ejemplo.com/video2", duracion: "08:45" },
-        // ... Agrega más aquí si quieres datos específicos
+        { id: 2, titulo: "Mejor escena amateur grabada en casa HD", thumb: "https://via.placeholder.com/640x360/111/ff9000?text=VIDEO+2", url: "https://google.com", duracion: "05:15" },
     ];
 
-    // Generador automático de 100 slots para que no tengas que escribir 100 líneas
-    const totalSlots = 100;
-    const listaVideos = [];
+    const grid = document.getElementById('videoGrid');
 
-    for(let i = 1; i <= totalSlots; i++) {
-        // Si existe en baseVideos lo usa, si no, crea un genérico
-        const videoExistente = baseVideos.find(v => v.id === i);
-        if(videoExistente) {
-            listaVideos.push(videoExistente);
-        } else {
-            listaVideos.push({
+    function loadGrid() {
+        grid.innerHTML = '';
+        for (let i = 1; i <= 100; i++) {
+            // Buscamos si definiste el video, si no, creamos uno de prueba
+            const v = misVideos.find(x => x.id === i) || {
                 id: i,
-                titulo: `Video Slot #${i} - Título optimizado SEO para adultos`,
-                thumb: `https://via.placeholder.com/640x360/111/fb9000?text=Video+Slot+${i}`,
+                titulo: `Video de prueba para el Slot #${i} - Contenido para adultos`,
+                thumb: `https://via.placeholder.com/640x360/111/222?text=Slot+${i}`,
                 url: "#",
                 duracion: "10:00"
-            });
-        }
-    }
+            };
 
-    // --- LÓGICA DE ESTADÍSTICAS REALES ---
-    
-    function getStats(id) {
-        const stats = localStorage.getItem(`video_stats_${id}`);
-        return stats ? JSON.parse(stats) : { vistas: Math.floor(Math.random() * 50), likes: 0, liked: false };
-    }
+            // Cargar estadísticas reales del LocalStorage
+            const stats = JSON.parse(localStorage.getItem(`stats_${v.id}`)) || { 
+                vistas: Math.floor(Math.random() * 10), // Un par de vistas para que no empiece en 0
+                likes: 0, 
+                liked: false 
+            };
 
-    function saveStats(id, stats) {
-        localStorage.setItem(`video_stats_${id}`, JSON.stringify(stats));
-    }
-
-    function registrarVista(id, url) {
-        let stats = getStats(id);
-        stats.vistas += 1;
-        saveStats(id, stats);
-        window.open(url, '_blank');
-        renderGrid(); // Actualiza los números en pantalla
-    }
-
-    function toggleLike(id, event) {
-        event.stopPropagation(); // Evita que abra el video al dar like
-        let stats = getStats(id);
-        if(stats.liked) {
-            stats.likes -= 1;
-            stats.liked = false;
-        } else {
-            stats.likes += 1;
-            stats.liked = true;
-        }
-        saveStats(id, stats);
-        renderGrid();
-    }
-
-    function renderGrid() {
-        const grid = document.getElementById('mainGrid');
-        grid.innerHTML = '';
-
-        listaVideos.forEach(video => {
-            const stats = getStats(video.id);
-            const card = document.createElement('div');
-            card.className = 'video-card';
-            card.innerHTML = `
-                <div class="thumbnail-container" onclick="registrarVista(${video.id}, '${video.url}')">
-                    <img src="${video.thumb}" alt="${video.titulo}" loading="lazy">
-                    <span class="duration">${video.duracion}</span>
-                </div>
-                <div class="video-info">
-                    <a href="javascript:void(0)" onclick="registrarVista(${video.id}, '${video.url}')" class="video-title">${video.titulo}</a>
-                    <div class="video-stats">
-                        <div>
-                            <span>👁️ ${stats.vistas}</span>
-                        </div>
-                        <div class="actions">
-                            <button class="btn-like ${stats.liked ? 'active' : ''}" onclick="toggleLike(${video.id}, event)">
-                                ❤️ ${stats.likes}
+            const card = `
+                <div class="video-card">
+                    <div class="thumb-wrap" onclick="clickVideo(${v.id}, '${v.url}')">
+                        <img src="${v.thumb}" alt="thumb" loading="lazy">
+                        <span class="duration">${v.duracion}</span>
+                    </div>
+                    <div class="video-info">
+                        <a href="javascript:void(0)" onclick="clickVideo(${v.id}, '${v.url}')" class="video-title">${v.titulo}</a>
+                        <div class="meta">
+                            <span><i class="fas fa-eye"></i> ${stats.vistas}</span>
+                            <button class="btn-action ${stats.liked ? 'liked' : ''}" onclick="darLike(${v.id}, event)">
+                                <i class="fas fa-heart"></i> ${stats.likes}
                             </button>
                         </div>
                     </div>
                 </div>
             `;
-            grid.appendChild(card);
-        });
+            
+            // Insertamos un anuncio cada 12 videos para monetizar mejor
+            if (i % 12 === 0) {
+                grid.innerHTML += `<div class="ad-box" style="grid-column: 1 / -1; height: 100px; margin: 10px 0;">ANUNCIO ENTRE VIDEOS</div>`;
+            }
+            
+            grid.innerHTML += card;
+        }
     }
 
-    // Iniciar
-    window.onload = renderGrid;
+    function clickVideo(id, url) {
+        let stats = JSON.parse(localStorage.getItem(`stats_${id}`)) || { vistas: 0, likes: 0, liked: false };
+        stats.vistas++;
+        localStorage.setItem(`stats_${id}`, JSON.stringify(stats));
+        window.open(url, '_blank');
+        loadGrid();
+    }
+
+    function darLike(id, e) {
+        e.stopPropagation();
+        let stats = JSON.parse(localStorage.getItem(`stats_${id}`)) || { vistas: 0, likes: 0, liked: false };
+        if (stats.liked) {
+            stats.likes--;
+            stats.liked = false;
+        } else {
+            stats.likes++;
+            stats.liked = true;
+        }
+        localStorage.setItem(`stats_${id}`, JSON.stringify(stats));
+        loadGrid();
+    }
+
+    window.onload = loadGrid;
 </script>
 
 </body>
